@@ -1,3 +1,5 @@
+import { ArrowRight } from 'lucide-react';
+
 const SHOWCASE = [
   {
     title: 'Brand Identity',
@@ -71,8 +73,8 @@ export default function OurWork() {
                   </p>
                 </div>
 
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#FFF1E8] text-[#F97316] group-hover:bg-[#F97316] group-hover:text-white transition-colors text-xs font-bold shrink-0">
-                  →
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#FFF1E8] text-[#F97316] group-hover:bg-[#F97316] group-hover:text-white transition-colors shrink-0">
+                  <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
             </a>

@@ -1,3 +1,5 @@
+import { ArrowRight } from 'lucide-react';
+
 const OPTIONS = [
   {
     title: 'Choose a Template',
@@ -66,8 +68,8 @@ export default function DesignYourWay() {
                   </div>
                 </div>
 
-                <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#FFF1E8] text-[#F97316] group-hover:bg-[#F97316] group-hover:text-white transition-colors text-xs font-bold shrink-0">
-                  →
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#FFF1E8] text-[#F97316] group-hover:bg-[#F97316] group-hover:text-white transition-colors shrink-0">
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </a>
             ))}

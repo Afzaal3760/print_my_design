@@ -1,3 +1,5 @@
+import { ArrowRight } from 'lucide-react';
+
 const AUDIENCES = [
   {
     title: 'Businesses',
@@ -60,8 +62,8 @@ export default function MadeForEveryPurpose() {
                 </p>
               </div>
 
-              <span className="mt-6 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#FFF1E8] text-[#F97316] group-hover:bg-[#F97316] group-hover:text-white transition-colors text-xs font-bold">
-                →
+              <span className="mt-6 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#FFF1E8] text-[#F97316] group-hover:bg-[#F97316] group-hover:text-white transition-colors">
+                <ArrowRight className="w-4 h-4" />
               </span>
             </a>
           ))}

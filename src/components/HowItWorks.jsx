@@ -1,3 +1,5 @@
+import { ArrowRight } from 'lucide-react';
+
 const STEPS = [
   {
     number: '01',
@@ -75,9 +77,9 @@ export default function HowItWorks() {
               {index < STEPS.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-white border border-[#F5D5C0] text-[#F97316] text-sm font-bold shadow-sm absolute -right-8 lg:-right-9 top-1/2 -translate-y-1/2 z-10"
+                  className="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-white border border-[#F5D5C0] text-[#F97316] shadow-sm absolute -right-8 lg:-right-9 top-1/2 -translate-y-1/2 z-10"
                 >
-                  →
+                  <ArrowRight className="w-4 h-4" />
                 </span>
               )}
             </div>

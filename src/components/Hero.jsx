@@ -9,13 +9,13 @@ export default function Hero() {
           YOUR IDEAS. BEAUTIFULLY PRINTED.
         </span>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-[52px] font-semibold leading-[1.12] tracking-tight text-[#111827]">
+        <h1 className="py-2 text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.01em] text-[#111827]">
           Make Your <span className="text-[#F97316]">Design</span>{' '}
           <span className="text-[#F97316]">Stand Out</span>. We&apos;ll Make
           It Print.
         </h1>
 
-        <p className="text-base sm:text-lg text-[#4B5563] max-w-md leading-relaxed">
+        <p className="text-base sm:text-lg text-[#4B5563] max-w-md  lg-line-height-5 ">
           From business cards to banners, create professional print materials
           with easy online design tools.
         </p>
