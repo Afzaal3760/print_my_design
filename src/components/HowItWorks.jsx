@@ -1,4 +1,10 @@
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  fadeUpVariant,
+  staggerContainerVariant,
+  viewportConfig,
+} from '../animations/scrollVariants';
 
 const STEPS = [
   {
@@ -31,7 +37,13 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="py-10 sm:py-14 lg:py-24 bg-[#FFF9F6]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+        <motion.div
+          className="text-center max-w-2xl mx-auto space-y-3"
+          variants={fadeUpVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+        >
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-[#F5C6A5]" />
             <span className="inline-block rounded-full bg-[#FFF1E8] px-4 py-1 text-[11px] font-semibold tracking-wider uppercase text-[#111827]">
@@ -47,11 +59,21 @@ export default function HowItWorks() {
           <p className="text-sm sm:text-base text-[#4B5563]">
             A simple process that puts you in control at every step.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 relative">
+        <motion.div
+          className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 relative"
+          variants={staggerContainerVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+        >
           {STEPS.map((step, index) => (
-            <div key={step.number} className="relative flex items-stretch">
+            <motion.div
+              key={step.number}
+              variants={fadeUpVariant}
+              className="relative flex items-stretch"
+            >
               <div className="group w-full rounded-3xl bg-white border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.05)] px-8 py-11 text-center flex flex-col items-center transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-[#F5D5C0] hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)]">
                 <span
                   className={`self-start text-sm font-bold ${step.numberColor}`}
@@ -82,9 +104,9 @@ export default function HowItWorks() {
                   <ArrowRight className="w-4 h-4" />
                 </span>
               )}
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         <div className="mt-12 text-center">
           <a

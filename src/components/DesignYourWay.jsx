@@ -1,4 +1,10 @@
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  fadeUpVariant,
+  staggerContainerVariant,
+  viewportConfig,
+} from '../animations/scrollVariants';
 
 const OPTIONS = [
   {
@@ -30,7 +36,13 @@ export default function DesignYourWay() {
         className="absolute inset-0 bg-white/75 backdrop-blur-[1px] lg:hidden pointer-events-none"
       />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-lg space-y-5">
+        <motion.div
+          className="max-w-lg space-y-5"
+          variants={fadeUpVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+        >
           <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#111827]">
             YOUR DESIGN. YOUR WAY.
           </p>
@@ -45,10 +57,17 @@ export default function DesignYourWay() {
             an existing printed piece into a new design.
           </p>
 
-          <div className="space-y-2.5 pt-2">
+          <motion.div
+            className="space-y-2.5 pt-2"
+            variants={staggerContainerVariant}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+          >
             {OPTIONS.map((item) => (
-              <a
+              <motion.a
                 key={item.title}
+                variants={fadeUpVariant}
                 href="#start-designing"
                 className="group flex items-center justify-between gap-3 rounded-xl bg-white/95 border border-white shadow-sm px-4 py-3 hover:shadow-md transition-all"
               >
@@ -71,9 +90,9 @@ export default function DesignYourWay() {
                 <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#FFF1E8] text-[#F97316] group-hover:bg-[#F97316] group-hover:text-white transition-colors shrink-0">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
-              </a>
+              </motion.a>
             ))}
-          </div>
+          </motion.div>
 
           <div className="pt-2">
             <a
@@ -84,7 +103,7 @@ export default function DesignYourWay() {
               <span aria-hidden="true" className="btn-arrow">→</span>
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,3 +1,6 @@
+import { motion } from 'framer-motion';
+import { fadeUpVariant, viewportConfig } from '../animations/scrollVariants';
+
 const EXPLORE_LINKS = [
   { label: 'Products', href: '#products' },
   { label: 'Business Cards', href: '#products' },
@@ -18,7 +21,13 @@ export default function Footer() {
       id="contact"
       className="bg-white border-t border-gray-100 relative overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-12">
+      <motion.div
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-12"
+        variants={fadeUpVariant}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportConfig}
+      >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
@@ -133,7 +142,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Bottom Copyright Bar with Peach & Orange Wave */}
       <div className="relative border-t border-[#F5E6DC] bg-[#FFFBF8]">

@@ -1,3 +1,6 @@
+import { motion } from 'framer-motion';
+import { fadeUpVariant, viewportConfig } from '../animations/scrollVariants';
+
 export default function CtaBanner() {
   return (
     <section
@@ -9,7 +12,13 @@ export default function CtaBanner() {
         className="absolute inset-0 bg-white/75 backdrop-blur-[1px] lg:hidden pointer-events-none"
       />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md space-y-5">
+        <motion.div
+          className="max-w-md space-y-5"
+          variants={fadeUpVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+        >
           <span className="inline-block rounded-full bg-[#FFF1E8] border border-[#F5D5C0]/60 px-4 py-1 text-[11px] font-semibold tracking-wider uppercase text-[#111827]">
             LET&apos;S BRING YOUR IDEA TO LIFE
           </span>
@@ -64,7 +73,7 @@ export default function CtaBanner() {
               <p className="text-[#4B5563]">We&apos;re here to help.</p>
             </div>
           </a>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

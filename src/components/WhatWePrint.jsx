@@ -1,4 +1,10 @@
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  fadeUpVariant,
+  staggerContainerVariant,
+  viewportConfig,
+} from '../animations/scrollVariants';
 
 const PRODUCTS = [
   {
@@ -38,7 +44,13 @@ export default function WhatWePrint() {
     <section id="products" className="py-10 sm:py-14 lg:py-20 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+        <motion.div
+          className="text-center max-w-2xl mx-auto space-y-3"
+          variants={fadeUpVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+        >
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-[#F5C6A5]" />
             <span className="inline-block rounded-full bg-[#FFF1E8] px-4 py-1 text-xs font-semibold tracking-wider uppercase text-[#111827]">
@@ -55,13 +67,20 @@ export default function WhatWePrint() {
             From everyday essentials to large-format displays, find the right
             print products for your next project.
           </p>
-        </div>
+        </motion.div>
 
         {/* 6-Card Grid */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div
+          className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          variants={staggerContainerVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+        >
           {PRODUCTS.map((product) => (
-            <a
+            <motion.a
               key={product.title}
+              variants={fadeUpVariant}
               href="#start-designing"
               className="group min-h-0 md:min-h-[205px] rounded-2xl overflow-hidden bg-white flex flex-row items-stretch shadow-[0_6px_24px_rgb(0,0,0,0.06)] hover:-translate-y-1.5 hover:shadow-[0_14px_34px_rgb(249,115,22,0.14)] transition-all duration-300"
             >
@@ -89,9 +108,9 @@ export default function WhatWePrint() {
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-            </a>
+            </motion.a>
           ))}
-        </div>
+        </motion.div>
 
         {/* Bottom CTA */}
         <div className="mt-10 text-center">

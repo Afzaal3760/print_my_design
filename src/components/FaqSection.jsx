@@ -1,4 +1,11 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  fadeUpVariant,
+  scaleFadeVariant,
+  staggerContainerVariant,
+  viewportConfig,
+} from '../animations/scrollVariants';
 
 const FAQS = [
   {
@@ -35,7 +42,13 @@ export default function FaqSection() {
     <section id="faq" className="py-10 sm:py-14 lg:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+        <motion.div
+          className="text-center max-w-2xl mx-auto space-y-3"
+          variants={fadeUpVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+        >
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-[#F5C6A5]" />
             <span className="inline-block rounded-full bg-[#FFF1E8] px-4 py-1 text-[11px] font-semibold tracking-wider uppercase text-[#111827]">
@@ -47,26 +60,39 @@ export default function FaqSection() {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#111827]">
             Frequently Asked Questions
           </h2>
-        </div>
+        </motion.div>
 
         {/* Content */}
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Illustration */}
-          <div className="lg:col-span-5 flex justify-center">
+          <motion.div
+            className="lg:col-span-5 flex justify-center"
+            variants={scaleFadeVariant}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+          >
             <img
               src="/images/faq-illustration.png"
               alt="Frequently Asked Questions"
               className="w-72 sm:w-80 lg:w-96 h-auto object-contain transition-transform duration-300 hover:scale-105"
             />
-          </div>
+          </motion.div>
 
           {/* Right Accordion */}
-          <div className="lg:col-span-7 space-y-3.5">
+          <motion.div
+            className="lg:col-span-7 space-y-3.5"
+            variants={staggerContainerVariant}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+          >
             {FAQS.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div
+                <motion.div
                   key={item.question}
+                  variants={fadeUpVariant}
                   className={`rounded-2xl border transition-all duration-300 ease-out ${
                     isOpen
                       ? 'bg-[#FFF8F3] border-[#F5D5C0] shadow-[0_10px_28px_rgba(249,115,22,0.1)]'
@@ -117,10 +143,10 @@ export default function FaqSection() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
