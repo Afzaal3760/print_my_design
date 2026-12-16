@@ -25,7 +25,7 @@ const STEPS = [
   },
   {
     number: '03',
-    numberColor: 'text-[#6366F1]',
+    numberColor: 'text-[#F97316]',
     title: 'Print & Deliver',
     description:
       'Complete checkout and get your finished prints delivered.',
@@ -74,7 +74,7 @@ export default function HowItWorks() {
               variants={fadeUpVariant}
               className="relative flex items-stretch"
             >
-              <div className="group w-full rounded-3xl bg-white border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.05)] px-8 py-11 text-center flex flex-col items-center transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-[#F5D5C0] hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)]">
+              <div className="group w-full rounded-3xl bg-white border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.05)] px-5 py-5 text-center flex flex-col items-center transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-[#F5D5C0] hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)]">
                 <span
                   className={`self-start text-sm font-bold ${step.numberColor}`}
                 >
@@ -84,7 +84,7 @@ export default function HowItWorks() {
                 <img
                   src={step.image}
                   alt={step.title}
-                  className="h-28 w-auto object-contain my-5 transition-transform duration-300 ease-out group-hover:scale-110"
+                  className="h-44 w-auto object-contain my-2 transition-transform duration-300 ease-out group-hover:scale-110"
                 />
 
                 <h3 className="text-xl font-bold text-[#111827] mt-1">

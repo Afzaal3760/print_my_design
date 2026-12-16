@@ -54,12 +54,12 @@ export default function WhyPrintMyDesign() {
             <motion.div
               key={feature.title}
               variants={fadeUpVariant}
-              className="group rounded-3xl bg-white border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.05)] px-8 py-12 text-center flex flex-col items-center transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-[#F5D5C0] hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)]"
+              className="group rounded-3xl bg-white border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.05)] px-6 py-7 text-center flex flex-col items-center transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-[#F5D5C0] hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)]"
             >
               <img
                 src={feature.image}
                 alt={feature.title}
-                className="h-24 w-24 object-contain mb-6 transition-transform duration-300 ease-out group-hover:scale-110"
+                className="h-28 w-28 object-contain mb-4 transition-transform duration-300 ease-out group-hover:scale-110"
               />
               <h3 className="text-xl font-bold text-[#111827] mb-2.5">
                 {feature.title}
