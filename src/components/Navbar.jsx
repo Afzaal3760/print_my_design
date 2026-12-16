@@ -298,14 +298,23 @@ export default function Navbar() {
             </nav>
           </div>
 
-          <a
-            href="#start-designing"
-            onClick={() => setMobileOpen(false)}
-            className="w-full btn-orange-3d text-sm px-5 py-3"
-          >
-            Start Your Design
-            <ArrowRight className="w-4 h-4 btn-arrow" strokeWidth={1.8} aria-hidden="true" />
-          </a>
+          <div className="space-y-3">
+            <a
+              href="#products"
+              onClick={() => setMobileOpen(false)}
+              className="w-full inline-flex items-center justify-center rounded-full border border-[#1E1E1E]/40 bg-white hover:bg-[#F97316] hover:text-white hover:border-[#F97316] text-[#1E1E1E] text-sm font-semibold px-5 py-3 transition-all duration-300"
+            >
+              Explore Products
+            </a>
+            <a
+              href="#start-designing"
+              onClick={() => setMobileOpen(false)}
+              className="w-full btn-orange-3d text-sm px-5 py-3"
+            >
+              Start Your Design
+              <ArrowRight className="w-4 h-4 btn-arrow" strokeWidth={1.8} aria-hidden="true" />
+            </a>
+          </div>
         </aside>
       </div>
 

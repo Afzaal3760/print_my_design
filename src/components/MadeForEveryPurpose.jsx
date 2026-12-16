@@ -1,4 +1,5 @@
-import { ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import {
   fadeUpVariant,
@@ -30,6 +31,15 @@ const AUDIENCES = [
 ];
 
 export default function MadeForEveryPurpose() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % AUDIENCES.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section id="who-its-for" className="py-10 sm:py-14 lg:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -53,8 +63,70 @@ export default function MadeForEveryPurpose() {
           </h2>
         </motion.div>
 
+        {/* Mobile Carousel (< sm) */}
+        <div className="mt-10 sm:hidden">
+          <div className="overflow-hidden rounded-3xl">
+            <div
+              className="flex transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+            >
+              {AUDIENCES.map((item) => (
+                <div key={item.title} className="w-full shrink-0 px-1">
+                  <a
+                    href="#products"
+                    className="group rounded-3xl bg-white border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.05)] px-7 py-10 text-center flex flex-col items-center justify-between"
+                  >
+                    <div className="flex flex-col items-center">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-24 w-24 object-contain mb-5"
+                      />
+                      <h3 className="text-lg font-bold text-[#111827]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-[#4B5563] leading-relaxed max-w-[200px]">
+                        {item.description}
+                      </p>
+                    </div>
+                    <span className="mt-6 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#FFF1E8] text-[#F97316]">
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-5 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              aria-label="Previous audience"
+              onClick={() =>
+                setActiveSlide(
+                  (prev) => (prev - 1 + AUDIENCES.length) % AUDIENCES.length
+                )
+              }
+              className="w-9 h-9 rounded-full bg-[#FFF1E8] text-[#F97316] flex items-center justify-center active:scale-95 focus:outline-none"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Next audience"
+              onClick={() =>
+                setActiveSlide((prev) => (prev + 1) % AUDIENCES.length)
+              }
+              className="w-9 h-9 rounded-full bg-[#FFF1E8] text-[#F97316] flex items-center justify-center active:scale-95 focus:outline-none"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
         <motion.div
-          className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"
+          className="mt-14 hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-7"
           variants={staggerContainerVariant}
           initial="hidden"
           whileInView="visible"

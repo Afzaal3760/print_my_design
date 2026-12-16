@@ -19,7 +19,7 @@ export default function ScrollToTopButton() {
       type="button"
       onClick={scrollToHero}
       aria-label="Back to top"
-      className={`lg:hidden fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white shadow-[0_8px_20px_rgba(249,115,22,0.4)] flex items-center justify-center transition-all duration-300 active:scale-95 ${
+      className={`fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white shadow-[0_8px_20px_rgba(249,115,22,0.4)] flex items-center justify-center transition-all duration-300 active:scale-95 ${
         visible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-4 pointer-events-none'

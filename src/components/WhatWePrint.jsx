@@ -1,4 +1,5 @@
-import { ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import {
   fadeUpVariant,
@@ -40,6 +41,15 @@ const PRODUCTS = [
 ];
 
 export default function WhatWePrint() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % PRODUCTS.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section id="products" className="py-10 sm:py-14 lg:py-20 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -69,9 +79,73 @@ export default function WhatWePrint() {
           </p>
         </motion.div>
 
-        {/* 6-Card Grid */}
+        {/* Mobile Carousel (< md) */}
+        <div className="mt-10 md:hidden">
+          <div className="overflow-hidden rounded-2xl">
+            <div
+              className="flex transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+            >
+              {PRODUCTS.map((product) => (
+                <div key={product.title} className="w-full shrink-0 px-1">
+                  <a
+                    href="#start-designing"
+                    className="group rounded-2xl overflow-hidden bg-white border border-[#FDE8D8]/70 flex flex-row items-stretch shadow-[0_10px_28px_-6px_rgba(249,115,22,0.12),0_4px_12px_rgba(17,24,39,0.03)]"
+                  >
+                    <div className="w-[40%] p-4 flex flex-col justify-center">
+                      <h3 className="text-base font-bold text-[#111827] leading-snug tracking-tight">
+                        {product.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs text-[#4B5563] leading-snug line-clamp-2">
+                        {product.description}
+                      </p>
+                      <span className="mt-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#FFF1E8] text-[#F97316] shadow-[0_4px_14px_rgba(249,115,22,0.22)] shrink-0">
+                        <ArrowRight className="w-4 h-4" />
+                      </span>
+                    </div>
+                    <div className="w-[60%] overflow-hidden bg-gradient-to-br from-[#FFF7F2] via-[#FFEDE2] to-[#FFE2D1]">
+                      <img
+                        src={product.image}
+                        alt={product.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-5 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              aria-label="Previous product"
+              onClick={() =>
+                setActiveSlide(
+                  (prev) => (prev - 1 + PRODUCTS.length) % PRODUCTS.length
+                )
+              }
+              className="w-9 h-9 rounded-full bg-[#FFF1E8] text-[#F97316] flex items-center justify-center active:scale-95 focus:outline-none"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Next product"
+              onClick={() =>
+                setActiveSlide((prev) => (prev + 1) % PRODUCTS.length)
+              }
+              className="w-9 h-9 rounded-full bg-[#FFF1E8] text-[#F97316] flex items-center justify-center active:scale-95 focus:outline-none"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* 6-Card Grid (Desktop & Tablet) */}
         <motion.div
-          className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="mt-12 hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6"
           variants={staggerContainerVariant}
           initial="hidden"
           whileInView="visible"

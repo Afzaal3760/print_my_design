@@ -40,7 +40,7 @@ export default function Footer() {
               <img
                 src="/images/pmd-logo-light.svg"
                 alt="Print My Design"
-                className="h-8 lg:h-[42px] w-auto object-contain"
+                className="h-12 lg:h-16 w-auto object-contain"
               />
             </a>
 
