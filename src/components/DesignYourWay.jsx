@@ -100,7 +100,7 @@ export default function DesignYourWay() {
               className="btn-orange-3d text-sm px-6 py-3"
             >
               Start Creating Now
-              <span aria-hidden="true" className="btn-arrow">→</span>
+              <ArrowRight className="w-4 h-4 btn-arrow" strokeWidth={1.8} aria-hidden="true" />
             </a>
           </div>
         </motion.div>

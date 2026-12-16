@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { ChevronRight } from 'lucide-react';
 import { fadeUpVariant, viewportConfig } from '../animations/scrollVariants';
 
 const EXPLORE_LINKS = [
@@ -111,9 +112,11 @@ export default function Footer() {
                       }`}
                     >
                       <span>{link.label}</span>
-                      <span className="text-[#F97316] text-xs font-bold transition-transform duration-200 group-hover:translate-x-1 shrink-0">
-                        ›
-                      </span>
+                      <ChevronRight
+                        className="w-3.5 h-3.5 text-[#F97316] transition-transform duration-200 group-hover:translate-x-1 shrink-0"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
                     </a>
                   </li>
                 ))}
@@ -132,9 +135,11 @@ export default function Footer() {
                       }`}
                     >
                       <span>{link.label}</span>
-                      <span className="text-[#F97316] text-xs font-bold transition-transform duration-200 group-hover:translate-x-1 shrink-0">
-                        ›
-                      </span>
+                      <ChevronRight
+                        className="w-3.5 h-3.5 text-[#F97316] transition-transform duration-200 group-hover:translate-x-1 shrink-0"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
                     </a>
                   </li>
                 ))}

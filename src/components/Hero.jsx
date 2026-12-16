@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
 const containerVariants = {
   hidden: {},
@@ -43,14 +44,14 @@ export default function Hero() {
       >
         <motion.span
           variants={itemVariants}
-          className="inline-block rounded-full bg-white px-4 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#1E1E1E] shadow-sm"
+          className="mt-4 sm:mt-0 inline-block rounded-full bg-white px-4 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#1E1E1E] shadow-sm"
         >
           YOUR IDEAS. BEAUTIFULLY PRINTED.
         </motion.span>
 
         <motion.h1
           variants={itemVariants}
-          className="py-2 text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.01em] text-[#111827]"
+          className="!mt-1 sm:!mt-6 py-2 text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.01em] text-[#111827]"
         >
           Make Your <span className="text-[#F97316]">Design</span>{' '}
           <span className="text-[#F97316]">Stand Out</span>. We&apos;ll Make It
@@ -74,7 +75,7 @@ export default function Hero() {
             className="btn-orange-3d w-full sm:w-auto min-h-[44px] text-sm sm:text-base px-6 py-3 sm:px-7 sm:py-3.5 whitespace-nowrap"
           >
             Start Designing
-            <span aria-hidden="true" className="btn-arrow">→</span>
+            <ArrowRight className="w-4 h-4 btn-arrow" strokeWidth={1.8} aria-hidden="true" />
           </a>
 
           <a

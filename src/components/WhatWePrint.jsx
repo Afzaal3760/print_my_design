@@ -82,26 +82,24 @@ export default function WhatWePrint() {
               key={product.title}
               variants={fadeUpVariant}
               href="#start-designing"
-              className="group min-h-0 md:min-h-[205px] rounded-2xl overflow-hidden bg-white flex flex-row items-stretch shadow-[0_6px_24px_rgb(0,0,0,0.06)] hover:-translate-y-1.5 hover:shadow-[0_14px_34px_rgb(249,115,22,0.14)] transition-all duration-300"
+              className="group min-h-0 md:min-h-[205px] rounded-2xl overflow-hidden bg-white border border-[#FDE8D8]/70 flex flex-row items-stretch shadow-[0_10px_28px_-6px_rgba(249,115,22,0.12),0_4px_12px_rgba(17,24,39,0.03)] hover:-translate-y-1 hover:shadow-[0_16px_36px_-6px_rgba(249,115,22,0.18),0_6px_16px_rgba(17,24,39,0.04)] transition-all duration-300"
             >
               {/* Left 40% Text Column */}
-              <div className="w-[40%] p-4 sm:p-5 lg:p-6 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-lg font-bold text-[#111827] leading-snug">
-                    {product.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-[#4B5563] leading-relaxed">
-                    {product.description}
-                  </p>
-                </div>
+              <div className="w-[40%] p-4 sm:p-5 lg:p-6 flex flex-col justify-center">
+                <h3 className="text-base sm:text-lg font-bold text-[#111827] leading-snug tracking-tight">
+                  {product.title}
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-snug line-clamp-2">
+                  {product.description}
+                </p>
 
-                <span className="mt-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#FFF1E8] text-[#F97316] group-hover:bg-[#F97316] group-hover:text-white transition-colors shrink-0">
+                <span className="mt-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#FFF1E8] text-[#F97316] shadow-[0_4px_14px_rgba(249,115,22,0.22)] group-hover:bg-[#F97316] group-hover:text-white group-hover:shadow-[0_6px_18px_rgba(249,115,22,0.32)] transition-all duration-300 shrink-0">
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
 
               {/* Right 60% Image Column */}
-              <div className="w-[60%] overflow-hidden">
+              <div className="w-[60%] overflow-hidden bg-gradient-to-br from-[#FFF7F2] via-[#FFEDE2] to-[#FFE2D1]">
                 <img
                   src={product.image}
                   alt={product.title}
@@ -119,7 +117,7 @@ export default function WhatWePrint() {
             className="btn-orange-3d text-sm sm:text-base px-7 py-3.5"
           >
             Explore All Products
-            <span aria-hidden="true" className="btn-arrow">→</span>
+            <ArrowRight className="w-4 h-4 btn-arrow" strokeWidth={1.8} aria-hidden="true" />
           </a>
         </div>
       </div>

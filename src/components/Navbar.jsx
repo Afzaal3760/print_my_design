@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Products', href: '#products' },
@@ -169,7 +170,7 @@ export default function Navbar() {
               className="hidden sm:inline-flex btn-orange-3d text-xs sm:text-sm px-5 py-2.5"
             >
               Start Your Design
-              <span aria-hidden="true" className="btn-arrow">→</span>
+              <ArrowRight className="w-4 h-4 btn-arrow" strokeWidth={1.8} aria-hidden="true" />
             </a>
 
             {/* Mobile Menu Button */}
@@ -303,7 +304,7 @@ export default function Navbar() {
             className="w-full btn-orange-3d text-sm px-5 py-3"
           >
             Start Your Design
-            <span aria-hidden="true" className="btn-arrow">→</span>
+            <ArrowRight className="w-4 h-4 btn-arrow" strokeWidth={1.8} aria-hidden="true" />
           </a>
         </aside>
       </div>
@@ -395,7 +396,7 @@ export default function Navbar() {
               className="w-full btn-orange-3d text-sm px-5 py-3"
             >
               Proceed to Checkout
-              <span aria-hidden="true" className="btn-arrow">→</span>
+              <ArrowRight className="w-4 h-4 btn-arrow" strokeWidth={1.8} aria-hidden="true" />
             </a>
           </div>
         </aside>

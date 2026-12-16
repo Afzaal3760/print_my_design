@@ -114,7 +114,7 @@ export default function HowItWorks() {
             className="btn-orange-3d text-sm sm:text-base px-7 py-3.5"
           >
             Learn How It Works
-            <span aria-hidden="true" className="btn-arrow">→</span>
+            <ArrowRight className="w-4 h-4 btn-arrow" strokeWidth={1.8} aria-hidden="true" />
           </a>
         </div>
       </div>

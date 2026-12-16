@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import {
   fadeUpVariant,
   staggerContainerVariant,
@@ -91,7 +92,7 @@ export default function PrintWithConfidence() {
             className="btn-orange-3d text-sm sm:text-base px-7 py-3.5"
           >
             View Artwork Guidelines
-            <span aria-hidden="true" className="btn-arrow">→</span>
+            <ArrowRight className="w-4 h-4 btn-arrow" strokeWidth={1.8} aria-hidden="true" />
           </a>
         </div>
       </div>
