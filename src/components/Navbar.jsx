@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 
 const NAV_LINKS = [
   { label: 'Products', href: '#products' },
@@ -22,13 +23,51 @@ export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
   const [cartQty, setCartQty] = useState(1);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = NAV_LINKS.map((l) => l.href.slice(1));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -50% 0px' }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-6 lg:px-8 pt-5 pb-2">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-6 lg:px-8 pb-2 transition-all duration-300 ease-out ${
+          scrolled ? 'pt-3' : 'pt-5'
+        }`}
+      >
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto max-w-[1440px] rounded-full bg-white/30 backdrop-blur-md border border-white/40 shadow-sm px-5 sm:px-8 py-2.5 flex items-center justify-between"
+          className={`mx-auto max-w-[1440px] rounded-full border px-5 sm:px-8 flex items-center justify-between transition-all duration-300 ease-out ${
+            scrolled
+              ? 'bg-white/85 backdrop-blur-xl border-white/80 shadow-[0_10px_30px_rgba(17,24,39,0.08)] py-2'
+              : 'bg-white/30 backdrop-blur-md border-white/40 shadow-sm py-2.5'
+          }`}
         >
           {/* Brand */}
           <a
@@ -45,16 +84,34 @@ export default function Navbar() {
 
           {/* Desktop Links */}
           <ul className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#1F2937]">
-            {NAV_LINKS.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  className="hover:text-[#F97316] transition-colors"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className={`relative py-1 transition-colors ${
+                      isActive
+                        ? 'text-[#F97316] font-semibold'
+                        : 'hover:text-[#F97316]'
+                    }`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active-indicator"
+                        transition={{
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 30,
+                        }}
+                        className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#F97316]"
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           {/* Right Actions: Search + Cart + CTA */}
