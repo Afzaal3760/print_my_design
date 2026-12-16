@@ -4,14 +4,14 @@ import { fadeUpVariant, viewportConfig } from '../animations/scrollVariants';
 const EXPLORE_LINKS = [
   { label: 'Products', href: '#products' },
   { label: 'Business Cards', href: '#products' },
-  { label: 'Flyers & Brochures', href: '#products', bold: true },
-  { label: 'Signs & Banners', href: '#products', bold: true },
+  { label: 'Flyers & Brochures', href: '#products' },
+  { label: 'Signs & Banners', href: '#products' },
 ];
 
 const SUPPORT_LINKS = [
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Artwork Guidelines', href: '#start-designing' },
-  { label: 'Shipping', href: '#how-it-works', bold: true },
+  { label: 'Shipping', href: '#how-it-works' },
   { label: 'Contact Us', href: '#contact' },
 ];
 
