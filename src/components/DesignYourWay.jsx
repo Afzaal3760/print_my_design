@@ -28,7 +28,7 @@ export default function DesignYourWay() {
   return (
     <section
       id="start-designing"
-      className="relative w-full py-10 sm:py-14 lg:py-20 bg-cover bg-center bg-no-repeat"
+      className="relative w-full py-8 sm:py-10 lg:py-12 bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: "url('/images/artwork-laptop-editor.png')" }}
     >
       <div

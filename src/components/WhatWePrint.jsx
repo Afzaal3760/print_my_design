@@ -51,7 +51,7 @@ export default function WhatWePrint() {
   }, []);
 
   return (
-    <section id="products" className="py-10 sm:py-14 lg:py-20 bg-white">
+    <section id="products" className="py-8 sm:py-10 lg:py-12 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div

@@ -41,7 +41,7 @@ export default function OurWork() {
   }, []);
 
   return (
-    <section id="our-work" className="py-10 sm:py-14 lg:py-24 bg-[#FFF9F6]">
+    <section id="our-work" className="py-8 sm:py-10 lg:py-12 bg-[#FFF9F6]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center max-w-2xl mx-auto space-y-3"

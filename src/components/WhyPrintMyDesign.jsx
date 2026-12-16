@@ -25,7 +25,7 @@ const FEATURES = [
 
 export default function WhyPrintMyDesign() {
   return (
-    <section className="py-10 sm:py-14 lg:py-24 bg-white">
+    <section className="py-8 sm:py-10 lg:py-12 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center max-w-2xl mx-auto space-y-4"
