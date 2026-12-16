@@ -6,7 +6,7 @@ export default function CtaBanner() {
   return (
     <section
       className="relative w-full py-10 sm:py-14 lg:py-24 bg-[#FFF9F6] bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: "url('/images/cta-banner-bg.jpg')" }}
+      style={{ backgroundImage: "url('/images/hero-print-products.png')" }}
     >
       <div
         aria-hidden="true"

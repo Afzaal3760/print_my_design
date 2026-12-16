@@ -18,8 +18,8 @@ export default function App() {
     <div className="min-h-screen bg-white text-gray-900">
       <PageLoader />
       <div
-        className="relative flex flex-col w-full bg-cover bg-center bg-no-repeat min-h-[560px] lg:min-h-[680px] xl:min-h-[740px]"
-        style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
+        className="relative flex flex-col w-full bg-[#FDF2EC] bg-cover bg-center bg-no-repeat min-h-[560px] lg:min-h-[680px] xl:min-h-[740px]"
+        style={{ backgroundImage: "url('/images/hero-print-products.png')" }}
       >
         <div
           aria-hidden="true"
