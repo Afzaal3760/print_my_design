@@ -11,6 +11,7 @@ import OurWork from './components/OurWork';
 import CtaBanner from './components/CtaBanner';
 import FaqSection from './components/FaqSection';
 import Footer from './components/Footer';
+import ScrollToTopButton from './components/ScrollToTopButton';
 
 export default function App() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
       <CtaBanner />
       <FaqSection />
       <Footer />
+      <ScrollToTopButton />
     </div>
   );
 }
